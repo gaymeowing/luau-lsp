@@ -24,7 +24,7 @@ static bool checkOverloadMatch(Luau::TypePackId subTp, Luau::TypePackId superTp,
     {
         Luau::TypeCheckLimits limits;
         Luau::TypeFunctionRuntime typeFunctionRuntime{
-            Luau::NotNull{&iceReporter}, Luau::NotNull{&limits}
+            builtinTypes, Luau::NotNull{&iceReporter}, Luau::NotNull{&limits}
         }; // TODO: maybe subtyping checks should not invoke user-defined type function runtime
 
         unifierState.counters.recursionLimit = FInt::LuauTypeInferRecursionLimit;
